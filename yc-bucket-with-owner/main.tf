@@ -1,3 +1,7 @@
+locals {
+  secret_info = "Этот секрет сгенерирован Terraform. Не редактируйте его вручную: следующий apply перезапишет значения."
+}
+
 resource "yandex_iam_service_account" "sa" {
   name = var.name
 }
@@ -13,6 +17,7 @@ resource "vault_generic_secret" "keys" {
 
   data_json = <<EOT
 {
+  "_info": "${local.secret_info}",
   "${var.vault_key_bucket}": "${var.name}",
   "${var.vault_key_access_key}": "${yandex_iam_service_account_static_access_key.sa-static-key.access_key}",
   "${var.vault_key_secret_key}": "${yandex_iam_service_account_static_access_key.sa-static-key.secret_key}",

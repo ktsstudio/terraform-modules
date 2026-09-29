@@ -1,3 +1,7 @@
+locals {
+  secret_info = "Этот секрет сгенерирован Terraform. Не редактируйте его вручную: следующий apply перезапишет значения."
+}
+
 resource "rabbitmq_vhost" "vhost" {
   name = var.name
 }
@@ -18,6 +22,7 @@ resource "vault_generic_secret" "credentials" {
 
   data_json = <<EOT
 {
+  "_info": "${local.secret_info}",
   "${var.vault_credentials_username_attr}": "${rabbitmq_user.user.name}",
   "${var.vault_credentials_password_attr}": "${random_password.password.result}"
 }

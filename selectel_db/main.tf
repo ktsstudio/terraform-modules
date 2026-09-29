@@ -1,3 +1,7 @@
+locals {
+  secret_info = "Этот секрет сгенерирован Terraform. Не редактируйте его вручную: следующий apply перезапишет значения."
+}
+
 resource "random_password" "password" {
   length  = 24
   special = false
@@ -17,6 +21,7 @@ resource "vault_generic_secret" "credentials" {
 
   data_json = <<EOT
 {
+  "_info": "${local.secret_info}",
   "${var.vault_credentials_master_host_attr}": "master.${var.datastore_id}.c.dbaas.selcloud.ru",
   "${var.vault_credentials_port_attr}": "5433",
   "${var.vault_credentials_port_direct_attr}": "5432",
