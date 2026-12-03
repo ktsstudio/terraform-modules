@@ -97,6 +97,16 @@ variable "expiration_days" {
   default     = 90
 }
 
+variable "expiration_prefix_rules" {
+  description = "Удалять объекты с указанным префиксом через заданное число дней"
+  type = list(object({
+    id     = string
+    prefix = string
+    days   = number
+  }))
+  default = []
+}
+
 
 variable "lifecycle_transition_rules" {
   type = list(object({

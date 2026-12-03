@@ -80,6 +80,26 @@ resource "yandex_storage_bucket" "bucket" {
     }
   }
 
+  # filter.and.prefix matches how Yandex stores rules (not a top-level prefix).
+  dynamic "lifecycle_rule" {
+    for_each = var.expiration_prefix_rules
+
+    content {
+      id      = lifecycle_rule.value.id
+      enabled = true
+
+      filter {
+        and {
+          prefix = lifecycle_rule.value.prefix
+        }
+      }
+
+      expiration {
+        days = lifecycle_rule.value.days
+      }
+    }
+  }
+
   dynamic "lifecycle_rule" {
     for_each = var.lifecycle_transition_rules
 
